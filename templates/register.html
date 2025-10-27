@@ -1,0 +1,255 @@
+<!-- 注册页面设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 百度贴吧</title>
+    <style>
+        .register-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #3385ff;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #3385ff;
+            box-shadow: 0 0 5px rgba(51, 133, 255, 0.3);
+        }
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .btn-register:hover {
+            background: #2970cc;
+        }
+        .btn-register:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            min-height: 15px;
+        }
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            min-height: 20px;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .login-link a {
+            color: #3385ff;
+            text-decoration: none;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">百度贴吧</div>
+        <form id="registerForm">
+            <div class="form-group">
+                <input type="text" class="form-control" name="username" placeholder="用户名" required>
+                <div class="error-message" id="username-error"></div>
+            </div>
+            <div class="form-group">
+                <input type="email" class="form-control" name="email" placeholder="邮箱地址" required>
+                <div class="error-message" id="email-error"></div>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="password" placeholder="设置密码" required>
+                <div class="error-message" id="password-error"></div>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="confirm_password" placeholder="确认密码" required>
+                <div class="error-message" id="confirm-password-error"></div>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="agreement" required> 
+                    我已阅读并同意<a href="#">《用户协议》</a>和<a href="#">《隐私政策》</a>
+                </label>
+                <div class="error-message" id="agreement-error"></div>
+            </div>
+            <button type="submit" class="btn-register" id="registerBtn">注册</button>
+            <div class="success-message" id="success-message"></div>
+        </form>
+        <div class="login-link">
+            已有账号？<a href="/auth/login-page/">立即登录</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 清除之前的错误信息
+            clearErrors();
+            
+            // 获取表单数据
+            const formData = new FormData(this);
+            const data = {
+                username: formData.get('username'),
+                email: formData.get('email'),
+                password: formData.get('password'),
+                confirm_password: formData.get('confirm_password')
+            };
+            
+            // 前端验证
+            if (!validateForm(data)) {
+                return;
+            }
+            
+            // 禁用提交按钮
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            registerBtn.textContent = '注册中...';
+            
+            // 发送注册请求
+            fetch('/api/auth/register/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    username: data.username,
+                    email: data.email,
+                    password: data.password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    // 注册成功
+                    document.getElementById('success-message').textContent = '注册成功！正在跳转到登录页面...';
+                    document.getElementById('success-message').style.color = 'green';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/auth/login-page/';
+                    }, 2000);
+                } else if (data.error) {
+                    // 显示错误信息
+                    showError('username', data.error);
+                }
+            })
+            .catch(error => {
+                console.error('注册失败:', error);
+                showError('username', '网络错误，请稍后重试');
+            })
+            .finally(() => {
+                // 恢复提交按钮
+                registerBtn.disabled = false;
+                registerBtn.textContent = '注册';
+            });
+        });
+        
+        function validateForm(data) {
+            let isValid = true;
+            
+            // 用户名验证
+            if (data.username.length < 3) {
+                showError('username', '用户名至少需要3个字符');
+                isValid = false;
+            }
+            
+            // 密码验证
+            if (data.password.length < 6) {
+                showError('password', '密码至少需要6个字符');
+                isValid = false;
+            }
+            
+            // 确认密码验证
+            if (data.password !== data.confirm_password) {
+                showError('confirm_password', '两次输入的密码不一致');
+                isValid = false;
+            }
+            
+            // 邮箱验证
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                showError('email', '请输入有效的邮箱地址');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function showError(field, message) {
+            const errorElement = document.getElementById(field + '-error');
+            errorElement.textContent = message;
+            errorElement.style.color = 'red';
+            errorElement.style.fontSize = '12px';
+            errorElement.style.marginTop = '5px';
+        }
+        
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => {
+                element.textContent = '';
+            });
+            document.getElementById('success-message').textContent = '';
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

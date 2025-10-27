@@ -1,0 +1,288 @@
+<!-- 贴吧详情页设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python吧 - 百度贴吧</title>
+    <style>
+        .tieba-container {
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        
+        .tieba-header {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .tieba-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .tieba-info {
+            flex: 1;
+        }
+        .tieba-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .tieba-stats {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .tieba-desc {
+            color: #666;
+            line-height: 1.5;
+        }
+        .tieba-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-follow {
+            padding: 8px 20px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-share {
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .content-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        
+        .tieba-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .manager-list, .hot-topic-list {
+            list-style: none;
+        }
+        .manager-list li, .hot-topic-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-avatar {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #f0f0f0;
+        }
+        
+        .post-list {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .post-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .filter-btn {
+            padding: 5px 15px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+        }
+        .filter-btn.active {
+            color: #3385ff;
+            font-weight: bold;
+        }
+        .post-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .post-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .post-meta {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 15px;
+        }
+        .post-excerpt {
+            color: #666;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+        .pinned {
+            background: #fff8e1;
+            border-left: 3px solid #ffd600;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tieba-container">
+        <!-- 贴吧头部信息 -->
+        <div class="tieba-header">
+            <div class="tieba-avatar"></div>
+            <div class="tieba-info">
+                <h1 class="tieba-name">Python吧</h1>
+                <div class="tieba-stats">
+                    <span>关注: 156,890</span>
+                    <span>•</span>
+                    <span>帖子: 89,256</span>
+                    <span>•</span>
+                    <span>今日: 156</span>
+                </div>
+                <div class="tieba-desc">
+                    欢迎来到Python吧！这里是Python编程语言爱好者的聚集地。
+                    分享学习经验、项目实战、问题解答，共同进步！
+                </div>
+            </div>
+            <div class="tieba-actions">
+                <button class="btn-follow">+ 关注</button>
+                <button class="btn-share">分享</button>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="content-layout">
+            <!-- 左侧边栏 -->
+            <aside class="tieba-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">吧务团队</div>
+                    <ul class="manager-list">
+                        <li>
+                            <div class="user-avatar"></div>
+                            <span>Python大神 (吧主)</span>
+                        </li>
+                        <li>
+                            <div class="user-avatar"></div>
+                            <span>代码艺术家 (小吧主)</span>
+                        </li>
+                        <li>
+                            <div class="user-avatar"></div>
+                            <span>算法达人 (小吧主)</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">热门话题</div>
+                    <ul class="hot-topic-list">
+                        <li>Django vs Flask</li>
+                        <li>Python就业前景</li>
+                        <li>爬虫技术交流</li>
+                        <li>数据分析实战</li>
+                        <li>机器学习入门</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-title">贴吧规则</div>
+                    <div style="font-size: 12px; color: #666; line-height: 1.5;">
+                        1. 禁止发布广告内容<br>
+                        2. 文明交流，禁止人身攻击<br>
+                        3. 技术讨论请保持专业<br>
+                        4. 遵守国家法律法规
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 帖子列表 -->
+            <main class="post-list">
+                <!-- 帖子筛选 -->
+                <div class="post-filter">
+                    <button class="filter-btn active">最新发布</button>
+                    <button class="filter-btn">热门帖子</button>
+                    <button class="filter-btn">精华帖子</button>
+                    <button class="filter-btn">只看置顶</button>
+                </div>
+
+                <!-- 帖子列表 -->
+                <div class="post-item pinned">
+                    <div class="post-title">【置顶】Python吧吧规及导航（新吧友必看）</div>
+                    <div class="post-meta">
+                        <span>作者: Python大神</span>
+                        <span>回复: 256</span>
+                        <span>浏览: 15,890</span>
+                        <span>2024-01-01</span>
+                    </div>
+                    <div class="post-excerpt">
+                        欢迎新吧友！请先阅读本吧吧规，共同维护良好的交流环境...
+                    </div>
+                </div>
+
+                <div class="post-item">
+                    <div class="post-title">Django项目部署实战经验分享</div>
+                    <div class="post-meta">
+                        <span>作者: 全栈开发者</span>
+                        <span>回复: 89</span>
+                        <span>浏览: 2,560</span>
+                        <span>2小时前</span>
+                    </div>
+                    <div class="post-excerpt">
+                        今天给大家分享一下Django项目部署的完整流程和注意事项，包括环境配置、数据库设置、静态文件处理等...
+                    </div>
+                </div>
+
+                <div class="post-item">
+                    <div class="post-title">Python异步编程asyncio入门指南</div>
+                    <div class="post-meta">
+                        <span>作者: 异步专家</span>
+                        <span>回复: 45</span>
+                        <span>浏览: 1,890</span>
+                        <span>5小时前</span>
+                    </div>
+                    <div class="post-excerpt">
+                        详细讲解Python asyncio的使用方法和最佳实践，适合有一定Python基础的开发者...
+                    </div>
+                </div>
+
+                <div class="post-item">
+                    <div class="post-title">大家觉得Django和Flask哪个更适合初学者？</div>
+                    <div class="post-meta">
+                        <span>作者: 编程新手</span>
+                        <span>回复: 156</span>
+                        <span>浏览: 3,780</span>
+                        <span>1天前</span>
+                    </div>
+                    <div class="post-excerpt">
+                        最近想学习Python Web开发，在Django和Flask之间纠结，求各位大神指点...
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!-- 发帖页面设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布帖子 - 百度贴吧</title>
+    <style>
+        .create-post-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+        }
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .tieba-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tieba-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f0f0f0;
+        }
+        
+        .editor-toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+        }
+        .tool-btn {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .editor-content {
+            min-height: 300px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 0 0 5px 5px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .upload-section {
+            border: 2px dashed #ddd;
+            border-radius: 5px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .upload-btn {
+            padding: 10px 20px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn-publish {
+            padding: 12px 30px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-draft {
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .post-options {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="create-post-container">
+        <!-- 页面头部 -->
+        <div class="page-header">
+            <h1 class="page-title">发布新帖子</h1>
+        </div>
+
+        <!-- 发帖表单 -->
+        <form>
+            <!-- 选择贴吧 -->
+            <div class="form-group">
+                <label class="form-label">选择贴吧</label>
+                <div class="tieba-selector">
+                    <div class="tieba-avatar"></div>
+                    <select class="form-control">
+                        <option value="">请选择贴吧</option>
+                        <option value="python" selected>Python吧</option>
+                        <option value="django">Django吧</option>
+                        <option value="web">前端开发吧</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 帖子标题 -->
+            <div class="form-group">
+                <label class="form-label">帖子标题</label>
+                <input type="text" class="form-control" placeholder="请输入帖子标题..." value="Django项目部署实战经验分享">
+            </div>
+
+            <!-- 帖子内容编辑器 -->
+            <div class="form-group">
+                <label class="form-label">帖子内容</label>
+                <div class="editor-toolbar">
+                    <button type="button" class="tool-btn">粗体</button>
+                    <button type="button" class="tool-btn">斜体</button>
+                    <button type="button" class="tool-btn">链接</button>
+                    <button type="button" class="tool-btn">图片</button>
+                    <button type="button" class="tool-btn">代码</button>
+                    <button type="button" class="tool-btn">表情</button>
+                </div>
+                <div class="editor-content" contenteditable="true">
+                    <p>今天给大家分享一下Django项目部署的完整流程和注意事项。</p>
+                    <p><br></p>
+                    <p>主要步骤：</p>
+                    <p>1. 环境准备</p>
+                    <p>2. 数据库配置</p>
+                    <p>3. 静态文件处理</p>
+                    <p>4. 生产环境配置</p>
+                    <p><br></p>
+                    <p>遇到的问题和解决方案：</p>
+                </div>
+            </div>
+
+            <!-- 图片上传 -->
+            <div class="form-group">
+                <label class="form-label">添加图片</label>
+                <div class="upload-section">
+                    <p>点击上传图片，或将图片拖拽到此处</p>
+                    <p style="color: #666; font-size: 12px; margin: 10px 0;">支持 JPG、PNG 格式，单张图片不超过 5MB</p>
+                    <button type="button" class="upload-btn">选择图片</button>
+                </div>
+            </div>
+
+            <!-- 发布选项 -->
+            <div class="post-actions">
+                <div class="post-options">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="anonymous">
+                        <label for="anonymous">匿名发布</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="comment-lock">
+                        <label for="comment-lock">禁止回复</label>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button type="button" class="btn-draft">保存草稿</button>
+                    <button type="submit" class="btn-publish">发布帖子</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // 简单的编辑器功能
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const command = this.textContent;
+                document.execCommand(command === '粗体' ? 'bold' : 
+                                   command === '斜体' ? 'italic' : 
+                                   command === '链接' ? 'createLink' : 'formatBlock');
+            });
+        });
+    </script>
+</body>
+</html>

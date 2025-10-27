@@ -1,0 +1,177 @@
+<!-- 帖子详情页设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帖子详情 - 百度贴吧</title>
+    <style>
+        .post-detail-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .post-header {
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .post-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .post-meta {
+            color: #666;
+            font-size: 14px;
+        }
+        .post-content {
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 200px;
+        }
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .action-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f5f5f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .action-btn.like {
+            color: #ff6b6b;
+        }
+        .action-btn.favorite {
+            color: #ffa726;
+        }
+        
+        .comments-section {
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+        .comment-form {
+            margin-bottom: 30px;
+        }
+        .comment-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        .comment-submit {
+            padding: 10px 20px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .comment-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #333;
+        }
+        .comment-time {
+            color: #999;
+            font-size: 12px;
+        }
+        .comment-actions {
+            margin-top: 10px;
+        }
+        .reply-btn {
+            color: #3385ff;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="post-detail-container">
+        <!-- 帖子头部 -->
+        <div class="post-header">
+            <h1 class="post-title">{{ post.title }}</h1>
+            <div class="post-meta">
+                <span>{{ tieba_name }} • 作者: {{ post.author.username }} • 浏览: {{ post.view_count }} • 点赞: {{ post.like_count }} • 发布时间: {{ post.created_at|date:"Y-m-d H:i" }}</span>
+            </div>
+        </div>
+
+        <!-- 帖子内容 -->
+        <div class="post-content">
+            {{ post.content|linebreaks }}
+        </div>
+
+        <!-- 帖子操作 -->
+        <div class="post-actions">
+            <button class="action-btn like">👍 点赞 ({{ post.like_count }})</button>
+            <button class="action-btn favorite">⭐ 收藏 (0)</button>
+            <button class="action-btn">🔄 分享</button>
+            <button class="action-btn">⚠️ 举报</button>
+        </div>
+
+        <!-- 评论区域 -->
+        <div class="comments-section">
+            <h3>评论 (89)</h3>
+            
+            <!-- 评论表单 -->
+            <div class="comment-form">
+                <textarea class="comment-input" placeholder="写下你的评论..."></textarea>
+                <button class="comment-submit">发表评论</button>
+            </div>
+
+            <!-- 评论列表 -->
+            <div class="comment-list">
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-author">资深程序员</span>
+                        <span class="comment-time">1小时前</span>
+                    </div>
+                <div class="comment-content">
+                        建议从Flask开始，理解Web开发基础概念，然后再学Django。
+                    </div>
+                    <div class="comment-actions">
+                        <button class="reply-btn">回复</button>
+                        <button class="reply-btn">👍 12</button>
+                    </div>
+                </div>
+                
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-author">全栈开发者</span>
+                        <span class="comment-time">2小时前</span>
+                    </div>
+                    <div class="comment-content">
+                        Django更适合找工作，大公司用的多。Flask适合快速开发小项目。
+                    </div>
+                    <div class="comment-actions">
+                        <button class="reply-btn">回复</button>
+                        <button class="reply-btn">👍 8</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

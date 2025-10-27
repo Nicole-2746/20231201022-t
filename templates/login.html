@@ -1,0 +1,191 @@
+<!-- 登录页面设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 百度贴吧</title>
+    <style>
+        /* 登录页面样式 */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #3385ff;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">百度贴吧</div>
+        <form id="loginForm">
+            <div class="form-group">
+                <input type="text" class="form-control" name="username" placeholder="用户名/手机号/邮箱" required>
+                <div class="error-message" id="username-error"></div>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" name="password" placeholder="密码" required>
+                <div class="error-message" id="password-error"></div>
+            </div>
+            <div class="form-group" style="display: flex; justify-content: space-between;">
+                <label>
+                    <input type="checkbox" name="remember"> 记住密码
+                </label>
+                <a href="#" style="color: #3385ff;">忘记密码？</a>
+            </div>
+            <button type="submit" class="btn-login" id="loginBtn">登录</button>
+            <div class="success-message" id="success-message"></div>
+        </form>
+        <div class="links">
+            还没有账号？<a href="/auth/register-page/" style="color: #3385ff;">立即注册</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 清除之前的错误信息
+            clearErrors();
+            
+            // 获取表单数据
+            const formData = new FormData(this);
+            const data = {
+                username: formData.get('username'),
+                password: formData.get('password'),
+                remember: formData.get('remember') === 'on'
+            };
+            
+            // 前端验证
+            if (!validateForm(data)) {
+                return;
+            }
+            
+            // 禁用提交按钮
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+            
+            // 发送登录请求
+            fetch('/api/auth/login/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCookie('csrftoken')
+                },
+                body: JSON.stringify({
+                    username: data.username,
+                    password: data.password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    // 登录成功
+                    document.getElementById('success-message').textContent = '登录成功！正在跳转到首页...';
+                    document.getElementById('success-message').style.color = 'green';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } else if (data.error) {
+                    // 显示错误信息
+                    showError('username', data.error);
+                }
+            })
+            .catch(error => {
+                console.error('登录失败:', error);
+                showError('username', '网络错误，请稍后重试');
+            })
+            .finally(() => {
+                // 恢复提交按钮
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登录';
+            });
+        });
+        
+        function validateForm(data) {
+            let isValid = true;
+            
+            // 用户名验证
+            if (!data.username.trim()) {
+                showError('username', '请输入用户名');
+                isValid = false;
+            }
+            
+            // 密码验证
+            if (!data.password) {
+                showError('password', '请输入密码');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function showError(field, message) {
+            const errorElement = document.getElementById(field + '-error');
+            errorElement.textContent = message;
+            errorElement.style.color = 'red';
+            errorElement.style.fontSize = '12px';
+            errorElement.style.marginTop = '5px';
+        }
+        
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error-message');
+            errorElements.forEach(element => {
+                element.textContent = '';
+            });
+            document.getElementById('success-message').textContent = '';
+        }
+        
+        // 获取CSRF token的函数
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    </script>
+</body>
+</html>

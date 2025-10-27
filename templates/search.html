@@ -1,0 +1,210 @@
+<!-- 搜索页面设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索 - 百度贴吧</title>
+    <style>
+        .search-container {
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        
+        .search-header {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #3385ff;
+            border-radius: 25px;
+            font-size: 16px;
+        }
+        .search-btn {
+            padding: 12px 30px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .search-tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .search-tab {
+            padding: 10px 0;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .search-tab.active {
+            border-bottom-color: #3385ff;
+            color: #3385ff;
+            font-weight: bold;
+        }
+        
+        .search-results {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .results-count {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .result-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #3385ff;
+        }
+        .result-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        .result-excerpt {
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .search-suggestions {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .suggestion-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .suggestion-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .suggestion-tag {
+            padding: 5px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .suggestion-tag:hover {
+            background: #3385ff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <!-- 搜索头部 -->
+        <div class="search-header">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="搜索贴吧、帖子、用户..." value="Django">
+                <button class="search-btn">搜索</button>
+            </div>
+            
+            <div class="search-tabs">
+                <div class="search-tab active">全部</div>
+                <div class="search-tab">贴吧</div>
+                <div class="search-tab">帖子</div>
+                <div class="search-tab">用户</div>
+                <div class="search-tab">精华</div>
+            </div>
+        </div>
+
+        <!-- 搜索结果 -->
+        <div class="search-results">
+            <div class="results-count">找到约 1,560 条结果（用时 0.38 秒）</div>
+            
+            <!-- 贴吧结果 -->
+            <div class="result-item">
+                <div class="result-title">Django吧</div>
+                <div class="result-meta">关注: 45,890 • 帖子: 23,456 • 今日: 89</div>
+                <div class="result-excerpt">
+                    Django Web框架专业技术讨论区，分享Django开发经验、项目实战、问题解答。
+                </div>
+            </div>
+            
+            <!-- 帖子结果 -->
+            <div class="result-item">
+                <div class="result-title">Django项目部署实战经验分享</div>
+                <div class="result-meta">Django吧 • 作者: 全栈开发者 • 回复: 89 • 浏览: 2,560 • 2小时前</div>
+                <div class="result-excerpt">
+                    今天给大家分享一下<em>Django</em>项目部署的完整流程和注意事项，包括环境配置、数据库设置、静态文件处理等关键技术点...
+                </div>
+            </div>
+            
+            <div class="result-item">
+                <div class="result-title">Django REST Framework 序列化器详解</div>
+                <div class="result-meta">Python吧 • 作者: API专家 • 回复: 45 • 浏览: 1,890 • 1天前</div>
+                <div class="result-excerpt">
+                    深入讲解<em>Django</em> REST Framework的序列化器使用，包括字段类型、验证规则、关系序列化等高级特性...
+                </div>
+            </div>
+            
+            <div class="result-item">
+                <div class="result-title">Django vs Flask：哪个更适合你的项目？</div>
+                <div class="result-meta">Web开发吧 • 作者: 架构师 • 回复: 156 • 浏览: 3,780 • 2天前</div>
+                <div class="result-excerpt">
+                    全面对比<em>Django</em>和Flask的优缺点，从项目规模、团队能力、性能要求等角度分析如何选择适合的Web框架...
+                </div>
+            </div>
+            
+            <div class="result-item">
+                <div class="result-title">Django管理员 (全栈工程师)</div>
+                <div class="result-meta">用户 • 粉丝: 1,256 • 发帖: 89 • 获赞: 5,678</div>
+                <div class="result-excerpt">
+                    资深<em>Django</em>开发者，擅长Web架构设计和性能优化，有多个大型项目开发经验。
+                </div>
+            </div>
+        </div>
+
+        <!-- 搜索建议 -->
+        <div class="search-suggestions">
+            <div class="suggestion-title">相关搜索</div>
+            <div class="suggestion-list">
+                <div class="suggestion-tag">Django教程</div>
+                <div class="suggestion-tag">Django安装</div>
+                <div class="suggestion-tag">Django模型</div>
+                <div class="suggestion-tag">Django视图</div>
+                <div class="suggestion-tag">Django模板</div>
+                <div class="suggestion-tag">Django表单</div>
+                <div class="suggestion-tag">Django认证</div>
+                <div class="suggestion-tag">Django性能优化</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的标签切换功能
+        document.querySelectorAll('.search-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.search-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

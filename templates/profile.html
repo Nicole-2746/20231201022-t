@@ -1,0 +1,252 @@
+<!-- 个人中心设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 百度贴吧</title>
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 15px;
+            background: #ddd;
+        }
+        .username {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .user-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {
+            border-bottom-color: #3385ff;
+            color: #3385ff;
+            background: white;
+        }
+        
+        .tab-content {
+            padding: 20px;
+            min-height: 400px;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .post-item, .favorite-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: between;
+        }
+        .post-info {
+            flex: 1;
+        }
+        .post-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .post-meta {
+            color: #666;
+            font-size: 12px;
+        }
+        .post-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .settings-form {
+            max-width: 500px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn-save {
+            padding: 10px 20px;
+            background: #3385ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <!-- 用户头部信息 -->
+        <div class="profile-header">
+            <div class="avatar"></div>
+            <div class="username">程序员小王</div>
+            <div class="user-bio">Python全栈开发者 | 热爱开源技术</div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">发帖</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">892</div>
+                    <div class="stat-label">回复</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2.3k</div>
+                    <div class="stat-label">获赞</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">关注</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 标签页 -->
+        <div class="profile-tabs">
+            <div class="tab active" onclick="switchTab('posts')">我的帖子</div>
+            <div class="tab" onclick="switchTab('favorites')">我的收藏</div>
+            <div class="tab" onclick="switchTab('settings')">账号设置</div>
+            <div class="tab" onclick="switchTab('messages')">消息中心</div>
+        </div>
+
+        <!-- 标签内容 -->
+        <div class="tab-content">
+            <!-- 我的帖子 -->
+            <div id="posts" class="tab-pane active">
+                <div class="post-item">
+                    <div class="post-info">
+                        <div class="post-title">大家觉得Django和Flask哪个更适合初学者？</div>
+                        <div class="post-meta">Python吧 • 1520浏览 • 89回复 • 2小时前</div>
+                    </div>
+                    <div class="post-actions">
+                        <button>编辑</button>
+                        <button>删除</button>
+                    </div>
+                </div>
+                <div class="post-item">
+                    <div class="post-info">
+                        <div class="post-title">Django REST Framework实战经验分享</div>
+                        <div class="post-meta">Django吧 • 890浏览 • 45回复 • 1天前</div>
+                    </div>
+                    <div class="post-actions">
+                        <button>编辑</button>
+                        <button>删除</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我的收藏 -->
+            <div id="favorites" class="tab-pane">
+                <div class="favorite-item">
+                    <div class="post-info">
+                        <div class="post-title">Vue3 Composition API 完全指南</div>
+                        <div class="post-meta">前端开发吧 • 作者: 前端大神 • 收藏于: 2024-01-10</div>
+                    </div>
+                    <div class="post-actions">
+                        <button>取消收藏</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 账号设置 -->
+            <div id="settings" class="tab-pane">
+                <form class="settings-form">
+                    <div class="form-group">
+                        <label class="form-label">用户名</label>
+                        <input type="text" class="form-control" value="程序员小王">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">邮箱</label>
+                        <input type="email" class="form-control" value="wang@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">个人简介</label>
+                        <textarea class="form-control" rows="3">Python全栈开发者 | 热爱开源技术</textarea>
+                    </div>
+                    <button type="submit" class="btn-save">保存设置</button>
+                </form>
+            </div>
+
+            <!-- 消息中心 -->
+            <div id="messages" class="tab-pane">
+                <div class="message-item">
+                    <div class="message-title">系统通知：欢迎加入百度贴吧！</div>
+                    <div class="message-time">2024-01-15 10:00</div>
+                </div>
+                <div class="message-item">
+                    <div class="message-title">你的帖子收到了新的回复</div>
+                    <div class="message-time">2024-01-15 09:30</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // 隐藏所有标签页
+            document.querySelectorAll('.tab-pane').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // 移除所有标签的active状态
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // 显示选中的标签页
+            document.getElementById(tabName).classList.add('active');
+            // 设置选中的标签为active
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

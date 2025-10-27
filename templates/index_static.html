@@ -1,0 +1,197 @@
+<!-- 静态首页设计模板 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 百度贴吧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            color: #3385ff;
+            font-weight: bold;
+        }
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .user-actions a {
+            margin-left: 15px;
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .tieba-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            list-style: none;
+        }
+        
+        .post-list {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .post-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .post-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .post-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .right-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .hot-tieba, .hot-post {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo"><a href="index_static.html" style="color: #3385ff; text-decoration: none;">百度贴吧</a></div>
+        <div class="search-box">
+            <form action="search.html" method="get">
+                <input type="text" name="q" placeholder="搜索贴吧、帖子、用户...">
+            </form>
+        </div>
+        <div class="user-actions">
+            <a href="create_post.html">发帖</a>
+            <a href="profile.html">个人资料</a>
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">热门贴吧</div>
+                <ul class="tieba-list">
+                    <li><a href="tieba_detail.html?name=Python吧" style="color: #333; text-decoration: none;">Python吧</a></li>
+                    <li><a href="tieba_detail.html?name=Django吧" style="color: #333; text-decoration: none;">Django吧</a></li>
+                    <li><a href="tieba_detail.html?name=前端开发吧" style="color: #333; text-decoration: none;">前端开发吧</a></li>
+                    <li><a href="tieba_detail.html?name=后端开发吧" style="color: #333; text-decoration: none;">后端开发吧</a></li>
+                    <li><a href="tieba_detail.html?name=人工智能吧" style="color: #333; text-decoration: none;">人工智能吧</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">我的贴吧</div>
+                <ul class="tieba-list">
+                    <li><a href="tieba_detail.html?name=Python吧" style="color: #333; text-decoration: none;">Python吧</a></li>
+                    <li><a href="tieba_detail.html?name=Django吧" style="color: #333; text-decoration: none;">Django吧</a></li>
+                    <li><a href="tieba_detail.html?name=前端开发吧" style="color: #333; text-decoration: none;">前端开发吧</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 中间内容 -->
+        <main class="post-list">
+            <!-- 帖子项 -->
+            <div class="post-item">
+                <div class="post-title"><a href="post_detail.html?id=1" style="color: #333; text-decoration: none;">Django项目实战：如何构建一个完整的Web应用</a></div>
+                <div class="post-meta"><a href="tieba_detail.html?name=Django吧" style="color: #999; text-decoration: none;">Django吧</a> • 作者: <a href="profile.html?user=张三" style="color: #999; text-decoration: none;">张三</a> • 浏览：256 • 发布时间：2024-01-15 10:30</div>
+            </div>
+            <div class="post-item">
+                <div class="post-title"><a href="post_detail.html?id=2" style="color: #333; text-decoration: none;">Python异步编程入门指南</a></div>
+                <div class="post-meta"><a href="tieba_detail.html?name=Python吧" style="color: #999; text-decoration: none;">Python吧</a> • 作者: <a href="profile.html?user=李四" style="color: #999; text-decoration: none;">李四</a> • 浏览：189 • 发布时间：2024-01-15 09:15</div>
+            </div>
+            <div class="post-item">
+                <div class="post-title"><a href="post_detail.html?id=3" style="color: #333; text-decoration: none;">前端框架对比：React vs Vue vs Angular</a></div>
+                <div class="post-meta"><a href="tieba_detail.html?name=前端开发吧" style="color: #999; text-decoration: none;">前端开发吧</a> • 作者: <a href="profile.html?user=王五" style="color: #999; text-decoration: none;">王五</a> • 浏览：312 • 发布时间：2024-01-14 16:45</div>
+            </div>
+            <div class="post-item">
+                <div class="post-title"><a href="post_detail.html?id=4" style="color: #333; text-decoration: none;">如何优化数据库查询性能</a></div>
+                <div class="post-meta"><a href="tieba_detail.html?name=后端开发吧" style="color: #999; text-decoration: none;">后端开发吧</a> • 作者: <a href="profile.html?user=赵六" style="color: #999; text-decoration: none;">赵六</a> • 浏览：178 • 发布时间：2024-01-14 14:20</div>
+            </div>
+            <div class="post-item">
+                <div class="post-title"><a href="post_detail.html?id=5" style="color: #333; text-decoration: none;">机器学习实战：从零开始构建分类模型</a></div>
+                <div class="post-meta"><a href="tieba_detail.html?name=人工智能吧" style="color: #999; text-decoration: none;">人工智能吧</a> • 作者: <a href="profile.html?user=钱七" style="color: #999; text-decoration: none;">钱七</a> • 浏览：421 • 发布时间：2024-01-13 11:10</div>
+            </div>
+        </main>
+
+        <!-- 右侧边栏 -->
+        <aside class="right-sidebar">
+            <div class="hot-tieba">
+                <div class="sidebar-title">热门贴吧排行</div>
+                <ul class="tieba-list">
+                    <li><a href="tieba_detail.html?name=Python吧" style="color: #333; text-decoration: none;">1. Python吧</a></li>
+                    <li><a href="tieba_detail.html?name=前端开发吧" style="color: #333; text-decoration: none;">2. 前端开发吧</a></li>
+                    <li><a href="tieba_detail.html?name=人工智能吧" style="color: #333; text-decoration: none;">3. 人工智能吧</a></li>
+                    <li><a href="tieba_detail.html?name=Django吧" style="color: #333; text-decoration: none;">4. Django吧</a></li>
+                    <li><a href="tieba_detail.html?name=后端开发吧" style="color: #333; text-decoration: none;">5. 后端开发吧</a></li>
+                </ul>
+            </div>
+            <div class="hot-post">
+                <div class="sidebar-title">今日热帖</div>
+                <ul class="tieba-list">
+                    <li><a href="post_detail.html?id=1" style="color: #333; text-decoration: none;">Django项目实战：如何构建一个完整的Web应用</a></li>
+                    <li><a href="post_detail.html?id=5" style="color: #333; text-decoration: none;">机器学习实战：从零开始构建分类模型</a></li>
+                    <li><a href="post_detail.html?id=3" style="color: #333; text-decoration: none;">前端框架对比：React vs Vue vs Angular</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
